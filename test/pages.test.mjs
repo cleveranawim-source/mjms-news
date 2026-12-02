@@ -209,6 +209,21 @@ test('첫 화면 순서: 명패 → 칠판 → 급식 → 일정 → 가정통�
   assert.ok(!html.includes('data-draw') && !html.includes('mjms-drawn'));
 });
 
+test('안내 영상판: 칠판 바로 아래, 첫 장면 + 재생 단추, 누르기 전엔 영상을 받지 않는다', () => {
+  const html = read('index.html');
+  const at = (s) => html.indexOf(s);
+  assert.ok(at('class="board') < at('data-video-sign') && at('data-video-sign') < at('id="meal-title"'));
+  const sign = html.match(/<section class="sign sign--video"[\s\S]*?<\/section>/)[0];
+  assert.match(sign, /<h2 id="video-exam-2026-2-final"[^>]*>기말고사 유의사항 영상<\/h2>\s*<span class="sign-aside">4분 31초<\/span>/);
+  assert.match(sign, /data-until="2026-12-09"/);
+  assert.match(sign, /data-grades="1 2"/);
+  assert.match(sign, /<video[^>]*preload="none"[^>]*poster="\/videos\/exam-2026-2-final\.jpg"/);
+  assert.match(sign, /<source src="\/videos\/exam-2026-2-final\.mp4" type="video\/mp4"/);
+  assert.match(sign, /<button type="button" class="video-play" data-video-play aria-label="기말고사 유의사항 영상 재생"/);
+  // 외부 주소(유튜브 등)로 가는 요청이 없다.
+  assert.ok(!/youtube|vimeo|<iframe/i.test(html));
+});
+
 test('손글씨(Gaegu)를 쓰는 선택자는 칠판 날짜 하나뿐', () => {
   const css = readdirSync(resolve(root, 'dist/_astro')).filter((f) => f.endsWith('.css')).map((f) => read(`_astro/${f}`)).join('\n');
   const html = read('index.html');
