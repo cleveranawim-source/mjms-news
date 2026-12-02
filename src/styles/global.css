@@ -1334,6 +1334,82 @@ p.sheet-status {
   text-decoration: underline;
 }
 
+/* 안내 영상판(칠판 바로 아래): 16:9 첫 장면 + 가운데 남색 재생 단추, 아래 한 줄. 고른 반의 학년에 해당하지 않으면 감춘다(반을 안 골랐으면 보인다). */
+[data-grade='1'] .sign--video:not([data-grades~='1']),
+[data-grade='2'] .sign--video:not([data-grades~='2']),
+[data-grade='3'] .sign--video:not([data-grades~='3']) {
+  display: none;
+}
+
+.sign-aside {
+  flex: none;
+  font-size: var(--fs-13);
+  color: var(--muted);
+}
+
+.video-frame {
+  position: relative;
+  margin-top: 8px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #eef1ea;
+}
+
+.video-frame video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+
+.video-play {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.video-play svg {
+  box-sizing: content-box;
+  width: 24px;
+  height: 24px;
+  padding: 14px 13px 14px 15px;
+  border-radius: 50%;
+  background: rgba(3, 62, 123, 0.92);
+  fill: #fff;
+}
+
+.video-play:hover svg {
+  background: var(--navy);
+}
+
+.video-play:focus-visible {
+  outline: 3px solid var(--sky);
+  outline-offset: -3px;
+  border-radius: 8px;
+}
+
+.video-play[hidden] {
+  display: none;
+}
+
+.video-note {
+  margin: 6px 0 0;
+  font-size: var(--fs-13);
+  color: var(--muted);
+}
+
+/* 「12월 7일(월)~9일(수)」처럼 한 토막은 한 줄에: 줄은 「·」 사이에서만 바뀐다 */
+.video-note span {
+  white-space: nowrap;
+}
+
 /* 배지: 학년 색은 여기에만, 늘 글자와 함께. 높이는 rem이라 글자를 키우면 같이 커진다(고정 px면 글자가 잘렸다). */
 .badge {
   display: inline-flex;
